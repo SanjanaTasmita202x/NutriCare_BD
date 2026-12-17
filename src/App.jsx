@@ -1,0 +1,89 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AuthProvider, useAuth } from './core/context/AuthContext.jsx';
+import { AppDataProvider } from './core/context/AppDataContext.jsx';
+import SplashScreen from './core/components/SplashScreen.jsx';
+import HomeView from './features/main-pages/home/HomeView.jsx';
+import LoginView from './features/main-pages/sign-in/LoginView.jsx';
+import SignupView from './features/main-pages/sign-up/SignupView.jsx';
+import ProfileView from './features/main-pages/profile/ProfileView.jsx';
+
+/**
+ * NutriCare BD — Minimal Standalone Router (Home, Sign In, Sign Up, Profile)
+ */
+function AppContent() {
+  const { clearAuthMessages } = useAuth();
+
+  const [activeView, setActiveView] = useState('home-screen');
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [splashFading, setSplashFading] = useState(false);
+
+  const fadeTimerRef = useRef(null);
+  const autoDismissRef = useRef(null);
+
+  const dismissSplash = useCallback(() => {
+    if (fadeTimerRef.current) return;
+    setSplashFading(true);
+    fadeTimerRef.current = setTimeout(() => {
+      setSplashVisible(false);
+    }, 500);
+  }, []);
+
+  useEffect(() => {
+    autoDismissRef.current = setTimeout(() => {
+      dismissSplash();
+    }, 3000);
+
+    return () => {
+      if (autoDismissRef.current) clearTimeout(autoDismissRef.current);
+      if (fadeTimerRef.current) clearTimeout(fadeTimerRef.current);
+    };
+  }, [dismissSplash]);
+
+  const navigate = useCallback(
+    (targetViewId, options = {}) => {
+      if (
+        (targetViewId === 'login-screen' || targetViewId === 'signup-screen') &&
+        !options.preserveNotice
+      ) {
+        clearAuthMessages();
+      }
+      setActiveView(targetViewId);
+      if (typeof window !== 'undefined') {
+        window.scrollTo(0, 0);
+      }
+    },
+    [clearAuthMessages]
+  );
+
+  function renderActiveView() {
+    switch (activeView) {
+      case 'home-screen':
+        return <HomeView activeView={activeView} onNavigate={navigate} />;
+      case 'login-screen':
+        return <LoginView onNavigate={navigate} />;
+      case 'signup-screen':
+        return <SignupView onNavigate={navigate} />;
+      case 'profile-setup':
+        return <ProfileView onNavigate={navigate} />;
+      default:
+        return <HomeView activeView="home-screen" onNavigate={navigate} />;
+    }
+  }
+
+  return (
+    <>
+      <SplashScreen visible={splashVisible} fading={splashFading} onDismiss={dismissSplash} />
+      {renderActiveView()}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppDataProvider>
+        <AppContent />
+      </AppDataProvider>
+    </AuthProvider>
+  );
+}

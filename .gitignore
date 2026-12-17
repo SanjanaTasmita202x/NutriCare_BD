@@ -1,0 +1,24 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+dist-ssr
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Launcher runtime files and machine-specific shortcuts
+.nutricare-preview.json
+.nutricare-last-error.txt
+.nutricare-stop-status.txt
+nutricare-preview.log
+*.lnk
