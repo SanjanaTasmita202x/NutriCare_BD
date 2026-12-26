@@ -1,0 +1,472 @@
+/* Health Food Guide - Unified UI */
+.guide-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.condition-card {
+    background-color: var(--card-surface, #FFFFFF);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.condition-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background-color: var(--secondary-bg, #EAF2EF);
+    border-bottom: 1px solid var(--border, #DCE8E4);
+    transition: background-color 0.2s ease;
+}
+
+.condition-header:hover {
+    background-color: rgba(121, 181, 167, 0.2);
+}
+
+.condition-title-area {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.condition-icon {
+    font-size: 1.5rem;
+    color: var(--primary, #164E56);
+}
+
+.condition-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+}
+
+.expand-icon {
+    font-size: 1rem;
+    color: var(--secondary-text, #738581);
+    transition: transform 0.3s ease;
+}
+
+.condition-card.expanded .expand-icon {
+    transform: rotate(180deg);
+}
+
+.condition-content {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border, #DCE8E4);
+}
+
+.condition-desc {
+    color: var(--secondary-text, #738581);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+}
+
+.guide-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    background-color: var(--secondary-bg, #EAF2EF);
+    padding: 6px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border, #DCE8E4);
+}
+
+.guide-tab-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--secondary-text, #738581);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.guide-tab-btn.active {
+    background: var(--card-surface, #FFFFFF);
+    color: var(--primary, #164E56);
+    font-weight: 700;
+    border: 1px solid var(--border, #DCE8E4);
+    box-shadow: 0 2px 8px rgba(22, 78, 86, 0.1);
+}
+
+.guide-tab-btn:not(.active):hover {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: var(--primary-text, #1F2937);
+}
+
+/* Food Guide Cards */
+.guide-food-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--success, #39856D);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    box-shadow: 0 4px 14px rgba(22, 78, 86, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-food-card:hover {
+    box-shadow: 0 8px 20px rgba(22, 78, 86, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Recommended Food Cards: Teal Palette Success #39856D */
+.guide-food-card.food-recommended,
+#hg-food-list[data-tab="recommended"] .guide-food-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--success, #39856D);
+}
+
+/* Not Recommended / Limit Food Cards: Warning #D49A45 / Error #C45F59 */
+.guide-food-card.food-limit,
+#hg-food-list[data-tab="limit"] .guide-food-card,
+.guide-food-card:has(.guide-food-action) {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--warning, #D49A45);
+}
+
+.guide-food-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.guide-food-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937) !important;
+}
+
+.guide-food-action {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.action-avoid {
+    background-color: rgba(196, 95, 89, 0.12);
+    color: var(--error, #C45F59);
+    font-weight: 800;
+    border: 1.5px solid rgba(196, 95, 89, 0.3);
+    box-shadow: 0 2px 6px rgba(196, 95, 89, 0.15);
+}
+
+.action-limit {
+    background-color: rgba(212, 154, 69, 0.15);
+    color: var(--warning, #D49A45);
+    font-weight: 800;
+    border: 1.5px solid rgba(212, 154, 69, 0.35);
+    box-shadow: 0 2px 6px rgba(212, 154, 69, 0.15);
+}
+
+.action-recommended {
+    background-color: rgba(57, 133, 109, 0.15);
+    color: var(--success, #39856D);
+    font-weight: 800;
+    border: 1.5px solid rgba(57, 133, 109, 0.35);
+    box-shadow: 0 2px 6px rgba(57, 133, 109, 0.15);
+}
+
+.guide-food-stats {
+    display: flex;
+    gap: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--secondary-text, #738581) !important;
+    margin-bottom: 8px;
+}
+
+.guide-stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.guide-food-note {
+    font-size: 0.95rem;
+    color: var(--primary-text, #1F2937) !important;
+    background-color: var(--secondary-bg, #EAF2EF);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border, #DCE8E4);
+    border-left: 4px solid var(--success, #39856D);
+    line-height: 1.45;
+}
+
+.guide-food-card.food-limit .guide-food-note,
+#hg-food-list[data-tab="limit"] .guide-food-note,
+.guide-food-card:has(.guide-food-action) .guide-food-note {
+    border-left: 4px solid var(--warning, #D49A45);
+}
+
+/* Category View - Side by Side Layout */
+.hg-category-cards-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+    .hg-category-cards-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.hg-category-card {
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--card-surface, #FFFFFF);
+    box-shadow: 0 4px 14px rgba(22, 78, 86, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hg-category-card:hover {
+    box-shadow: 0 10px 24px rgba(22, 78, 86, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Health Food Guide Category Cards: Recommended vs Watch Your Intake */
+#hg-category-view .hg-category-card:first-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--success, #39856D);
+    border-color: var(--border, #DCE8E4);
+}
+
+#hg-category-view .hg-category-card:last-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--warning, #D49A45);
+    border-color: var(--border, #DCE8E4);
+}
+
+/* Diet Habits Main View Cards: Calorie-Controlled vs Higher-Calorie */
+#dh-main-view .hg-category-card:first-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--success, #39856D);
+    border-color: var(--border, #DCE8E4);
+}
+
+#dh-main-view .hg-category-card:last-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--highlight, #E4C58A);
+    border-color: var(--border, #DCE8E4);
+}
+
+.hg-category-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-text, #1F2937) !important;
+}
+
+.hg-category-desc {
+    color: var(--secondary-text, #738581) !important;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+}
+
+.hg-explore-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #FFFFFF;
+}
+
+.hg-btn-green {
+    background: var(--success, #39856D);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(57, 133, 109, 0.3);
+}
+
+.hg-btn-green:hover {
+    background: #2E6C58;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.hg-btn-red {
+    background: var(--warning, #D49A45);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(212, 154, 69, 0.3);
+}
+
+.hg-btn-red:hover {
+    background: #BD873A;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+#dh-main-view .hg-category-card:last-child .hg-explore-btn {
+    background: var(--secondary, #287D78);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(40, 125, 120, 0.3);
+}
+
+#dh-main-view .hg-category-card:last-child .hg-explore-btn:hover {
+    background: var(--primary, #164E56);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.explore-btn {
+    width: 100%;
+    background: var(--primary, #164E56);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 13px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--primary, #164E56);
+    box-shadow: 0 4px 15px rgba(22, 78, 86, 0.25);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.explore-btn:hover {
+    background: var(--secondary, #287D78);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.category-card .explore-btn {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+/* Health Food Guide - Condition Selection Cards in #hg-main-view */
+#hg-main-view .category-card:nth-child(1) {
+    background: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--primary, #164E56);
+    border-color: var(--border, #DCE8E4);
+}
+#hg-main-view .category-card:nth-child(1) .category-emoji {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--primary, #164E56);
+}
+
+#hg-main-view .category-card:nth-child(2) {
+    background: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--secondary, #287D78);
+    border-color: var(--border, #DCE8E4);
+}
+#hg-main-view .category-card:nth-child(2) .category-emoji {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--secondary, #287D78);
+}
+
+#hg-main-view .category-card:nth-child(3) {
+    background: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--accent, #79B5A7);
+    border-color: var(--border, #DCE8E4);
+}
+#hg-main-view .category-card:nth-child(3) .category-emoji {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--accent, #79B5A7);
+}
+
+/* Diet-Friendly Food Habits - Detail Food Cards in #dh-food-list */
+#dh-food-list .food-card {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-md);
+    box-shadow: 0 4px 14px rgba(22, 78, 86, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dh-food-list .food-card:hover {
+    box-shadow: 0 10px 24px rgba(22, 78, 86, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Calorie-Controlled */
+#dh-food-list[data-diet="lose-weight"] .food-card,
+#dh-food-list .food-card.card-diet-lose {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--success, #39856D);
+}
+#dh-food-list[data-diet="lose-weight"] .food-image-area,
+#dh-food-list .food-card.card-diet-lose .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--success, #39856D);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+/* Higher-Calorie */
+#dh-food-list[data-diet="gain-weight"] .food-card,
+#dh-food-list .food-card.card-diet-gain {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--highlight, #E4C58A);
+}
+#dh-food-list[data-diet="gain-weight"] .food-image-area,
+#dh-food-list .food-card.card-diet-gain .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--highlight, #E4C58A);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+/* Default fallback for Diet Habits food cards */
+#dh-food-list .food-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--secondary, #287D78);
+}
+#dh-food-list .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--secondary, #287D78);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+#dh-food-list .food-name {
+    color: var(--primary-text, #1F2937) !important;
+    font-weight: 700;
+}
+
+#dh-food-list .food-method {
+    color: var(--secondary-text, #738581) !important;
+}
+
+#dh-food-list .nutrition-badge {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary, #164E56) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    font-weight: 700;
+}
+
+#dh-food-list .calorie-text {
+    background-color: var(--highlight, #E4C58A);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid rgba(36, 54, 53, 0.1);
+    font-weight: 700;
+}
