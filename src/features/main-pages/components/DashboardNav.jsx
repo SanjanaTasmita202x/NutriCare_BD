@@ -81,6 +81,13 @@ export default function DashboardNav({ activeView, onNavigate }) {
         </button>
         <button
           type="button"
+          className={`nav-link${activeView === 'food-library' ? ' active' : ''}`}
+          onClick={() => onNavigate('food-library')}
+        >
+          {activeView === 'food-library' && <span className="nav-link-dot" />} Food Library
+        </button>
+        <button
+          type="button"
           className={`nav-link${activeView === 'profile-setup' ? ' active' : ''}`}
           onClick={() => onNavigate('profile-setup')}
         >

@@ -6,9 +6,10 @@ import HomeView from './features/main-pages/home/HomeView.jsx';
 import LoginView from './features/main-pages/sign-in/LoginView.jsx';
 import SignupView from './features/main-pages/sign-up/SignupView.jsx';
 import ProfileView from './features/main-pages/profile/ProfileView.jsx';
+import FoodLibraryView from './features/food-library/components/FoodLibraryView.jsx';
 
 /**
- * NutriCare BD — Minimal Standalone Router (Home, Sign In, Sign Up, Profile)
+ * NutriCare BD — Standalone Router (Home, Sign In, Sign Up, Profile, Food Library)
  */
 function AppContent() {
   const { clearAuthMessages } = useAuth();
@@ -65,6 +66,8 @@ function AppContent() {
         return <SignupView onNavigate={navigate} />;
       case 'profile-setup':
         return <ProfileView onNavigate={navigate} />;
+      case 'food-library':
+        return <FoodLibraryView onNavigate={navigate} />;
       default:
         return <HomeView activeView="home-screen" onNavigate={navigate} />;
     }

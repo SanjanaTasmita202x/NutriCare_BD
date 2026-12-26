@@ -1,0 +1,696 @@
+/* Food Library Specific */
+.search-container {
+    max-width: 580px;
+    margin: 0 auto var(--spacing-md) auto;
+}
+
+.filter-area {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    align-items: center;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.filter-area::-webkit-scrollbar {
+    display: none;
+}
+
+.food-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.food-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    display: flex;
+    gap: var(--spacing-md);
+    box-shadow: 0 4px 14px rgba(36, 54, 53, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+    box-shadow: 0 10px 24px rgba(36, 54, 53, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Food Library - Individual Food Cards Category Palette System */
+#food-library-list .food-card {
+    border-radius: var(--radius-md);
+    padding: 15px;
+    display: flex;
+    gap: var(--spacing-md);
+    box-shadow: 0 4px 14px rgba(36, 54, 53, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#food-library-list .food-card:hover {
+    box-shadow: 0 10px 24px rgba(36, 54, 53, 0.09);
+    transform: translateY(-2px);
+}
+
+#food-library-list .food-card .food-image-area {
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(36, 54, 53, 0.06);
+}
+
+#food-library-list .food-card .food-name {
+    color: var(--primary-text, #1F2937) !important;
+    font-weight: 700;
+}
+
+#food-library-list .food-card .food-method {
+    color: var(--secondary-text, #738581) !important;
+}
+
+#food-library-list .food-card .nutrition-badge,
+#food-library-list .food-card .calorie-text {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    font-weight: 700;
+}
+
+#food-library-list .food-card .calorie-text {
+    background-color: rgba(228, 197, 138, 0.25);
+    border-color: var(--highlight, #E4C58A);
+}
+
+/* 1. Staple Foods */
+#food-library-list .food-card[data-category="Staple Foods"],
+#food-library-list .food-card.cat-staple-foods,
+#food-library-list[data-selected-category="Staple Foods"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #164E56;
+}
+#food-library-list .food-card[data-category="Staple Foods"] .food-image-area,
+#food-library-list .food-card.cat-staple-foods .food-image-area,
+#food-library-list[data-selected-category="Staple Foods"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #164E56;
+}
+
+/* 2. Lentils & Dal */
+#food-library-list .food-card[data-category="Lentils & Dal"],
+#food-library-list .food-card.cat-lentils-dal,
+#food-library-list[data-selected-category="Lentils & Dal"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #287D78;
+}
+#food-library-list .food-card[data-category="Lentils & Dal"] .food-image-area,
+#food-library-list .food-card.cat-lentils-dal .food-image-area,
+#food-library-list[data-selected-category="Lentils & Dal"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #287D78;
+}
+
+/* 3. Fish */
+#food-library-list .food-card[data-category="Fish"],
+#food-library-list .food-card.cat-fish,
+#food-library-list[data-selected-category="Fish"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #478FA5;
+}
+#food-library-list .food-card[data-category="Fish"] .food-image-area,
+#food-library-list .food-card.cat-fish .food-image-area,
+#food-library-list[data-selected-category="Fish"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #478FA5;
+}
+
+/* 4. Meat */
+#food-library-list .food-card[data-category="Meat"],
+#food-library-list .food-card.cat-meat,
+#food-library-list[data-selected-category="Meat"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #79B5A7;
+}
+#food-library-list .food-card[data-category="Meat"] .food-image-area,
+#food-library-list .food-card.cat-meat .food-image-area,
+#food-library-list[data-selected-category="Meat"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #79B5A7;
+}
+
+/* 5. Egg */
+#food-library-list .food-card[data-category="Egg"],
+#food-library-list .food-card.cat-egg,
+#food-library-list[data-selected-category="Egg"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #E4C58A;
+}
+#food-library-list .food-card[data-category="Egg"] .food-image-area,
+#food-library-list .food-card.cat-egg .food-image-area,
+#food-library-list[data-selected-category="Egg"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #E4C58A;
+}
+
+/* 6. Vegetables */
+#food-library-list .food-card[data-category="Vegetables"],
+#food-library-list .food-card.cat-vegetables,
+#food-library-list[data-selected-category="Vegetables"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #39856D;
+}
+#food-library-list .food-card[data-category="Vegetables"] .food-image-area,
+#food-library-list .food-card.cat-vegetables .food-image-area,
+#food-library-list[data-selected-category="Vegetables"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #39856D;
+}
+
+/* 7. Fruits */
+#food-library-list .food-card[data-category="Fruits"],
+#food-library-list .food-card.cat-fruits,
+#food-library-list[data-selected-category="Fruits"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #287D78;
+}
+#food-library-list .food-card[data-category="Fruits"] .food-image-area,
+#food-library-list .food-card.cat-fruits .food-image-area,
+#food-library-list[data-selected-category="Fruits"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #287D78;
+}
+
+/* 8. Dairy */
+#food-library-list .food-card[data-category="Dairy"],
+#food-library-list .food-card.cat-dairy,
+#food-library-list[data-selected-category="Dairy"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #478FA5;
+}
+#food-library-list .food-card[data-category="Dairy"] .food-image-area,
+#food-library-list .food-card.cat-dairy .food-image-area,
+#food-library-list[data-selected-category="Dairy"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #478FA5;
+}
+
+/* 9. Snacks & Fast Food */
+#food-library-list .food-card[data-category="Snacks & Fast Food"],
+#food-library-list .food-card.cat-snacks-fast-food,
+#food-library-list[data-selected-category="Snacks & Fast Food"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #D49A45;
+}
+#food-library-list .food-card[data-category="Snacks & Fast Food"] .food-image-area,
+#food-library-list .food-card.cat-snacks-fast-food .food-image-area,
+#food-library-list[data-selected-category="Snacks & Fast Food"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #D49A45;
+}
+
+/* 10. Drinks */
+#food-library-list .food-card[data-category="Drinks"],
+#food-library-list .food-card.cat-drinks,
+#food-library-list[data-selected-category="Drinks"] .food-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid #164E56;
+}
+#food-library-list .food-card[data-category="Drinks"] .food-image-area,
+#food-library-list .food-card.cat-drinks .food-image-area,
+#food-library-list[data-selected-category="Drinks"] .food-image-area {
+    background-color: #EAF2EF;
+    border: 1.5px solid #164E56;
+}
+
+.food-image-area {
+    width: 64px;
+    height: 64px;
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(36, 54, 53, 0.05);
+}
+
+.food-info-area {
+    flex: 1;
+}
+
+.food-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+    margin-bottom: 2px;
+}
+
+.food-method {
+    font-size: 0.85rem;
+    color: var(--secondary-text, #738581);
+    margin-bottom: 8px;
+}
+
+.food-nutrition {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nutrition-badge {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary-text, #1F2937);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid var(--border, #DCE8E4);
+}
+
+.calorie-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+    background-color: rgba(228, 197, 138, 0.25);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--highlight, #E4C58A);
+}
+
+/* Category Grid Styles */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.category-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 3px solid var(--secondary, #287D78);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(36, 54, 53, 0.04);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card:active {
+    transform: scale(0.98);
+}
+
+.category-card:hover {
+    box-shadow: 0 10px 24px rgba(36, 54, 53, 0.09);
+    transform: translateY(-3px);
+}
+
+.category-emoji {
+    font-size: 2.2rem;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: var(--secondary-bg, #EAF2EF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    border: 1px solid var(--border, #DCE8E4);
+    box-shadow: 0 2px 6px rgba(36, 54, 53, 0.06);
+}
+
+.category-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937) !important;
+}
+
+/* Food Library Category Cards - Teal & Warm White Theme Palette System */
+
+/* 1. Staple Foods */
+#food-category-grid .category-card:nth-child(1) {
+    background: #FFFFFF;
+    border-top: 4px solid #164E56;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(1) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #164E56;
+}
+
+/* 2. Lentils & Dal */
+#food-category-grid .category-card:nth-child(2) {
+    background: #FFFFFF;
+    border-top: 4px solid #287D78;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(2) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #287D78;
+}
+
+/* 3. Fish */
+#food-category-grid .category-card:nth-child(3) {
+    background: #FFFFFF;
+    border-top: 4px solid #478FA5;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(3) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #478FA5;
+}
+
+/* 4. Meat */
+#food-category-grid .category-card:nth-child(4) {
+    background: #FFFFFF;
+    border-top: 4px solid #79B5A7;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(4) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #79B5A7;
+}
+
+/* 5. Egg */
+#food-category-grid .category-card:nth-child(5) {
+    background: #FFFFFF;
+    border-top: 4px solid #E4C58A;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(5) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #E4C58A;
+}
+
+/* 6. Vegetables */
+#food-category-grid .category-card:nth-child(6) {
+    background: #FFFFFF;
+    border-top: 4px solid #39856D;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(6) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #39856D;
+}
+
+/* 7. Fruits */
+#food-category-grid .category-card:nth-child(7) {
+    background: #FFFFFF;
+    border-top: 4px solid #287D78;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(7) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #287D78;
+}
+
+/* 8. Dairy */
+#food-category-grid .category-card:nth-child(8) {
+    background: #FFFFFF;
+    border-top: 4px solid #478FA5;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(8) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #478FA5;
+}
+
+/* 9. Snacks & Fast Food */
+#food-category-grid .category-card:nth-child(9) {
+    background: #FFFFFF;
+    border-top: 4px solid #D49A45;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(9) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #D49A45;
+}
+
+/* 10. Drinks */
+#food-category-grid .category-card:nth-child(10) {
+    background: #FFFFFF;
+    border-top: 4px solid #164E56;
+    border-color: var(--border, #DCE8E4);
+}
+#food-category-grid .category-card:nth-child(10) .category-emoji {
+    background-color: #EAF2EF;
+    border: 1.5px solid #164E56;
+}
+
+/* ==========================================================================
+   Food Library: International Cuisines, High Contrast & Nutrition Badges
+   ========================================================================== */
+
+.library-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937) !important;
+    margin-bottom: var(--spacing-sm, 12px);
+    letter-spacing: -0.2px;
+}
+
+.cuisine-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-md, 12px);
+    padding: var(--spacing-md, 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(36, 54, 53, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cuisine-card:hover {
+    box-shadow: 0 10px 24px rgba(36, 54, 53, 0.09);
+    transform: translateY(-3px);
+}
+
+.cuisine-card:active {
+    transform: scale(0.98);
+}
+
+.cuisine-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--secondary-bg, #EAF2EF);
+    box-shadow: 0 2px 6px rgba(36, 54, 53, 0.05);
+}
+
+.cuisine-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937) !important;
+}
+
+.cuisine-count {
+    font-size: 0.78rem;
+    color: var(--secondary-text, #738581);
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+/* 1. Indian */
+#food-cuisine-grid .cuisine-card:nth-child(1),
+.cuisine-card.cuisine-indian {
+    background: #FFFFFF;
+    border-top: 4px solid #D49A45;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(1) .cuisine-emoji,
+.cuisine-card.cuisine-indian .cuisine-emoji {
+    border: 1.5px solid #D49A45;
+}
+
+/* 2. Chinese & Pan-Asian */
+#food-cuisine-grid .cuisine-card:nth-child(2),
+.cuisine-card.cuisine-chinese-pan-asian {
+    background: #FFFFFF;
+    border-top: 4px solid #39856D;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(2) .cuisine-emoji,
+.cuisine-card.cuisine-chinese-pan-asian .cuisine-emoji {
+    border: 1.5px solid #39856D;
+}
+
+/* 3. Italian & Mediterranean */
+#food-cuisine-grid .cuisine-card:nth-child(3),
+.cuisine-card.cuisine-italian-mediterranean {
+    background: #FFFFFF;
+    border-top: 4px solid #164E56;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(3) .cuisine-emoji,
+.cuisine-card.cuisine-italian-mediterranean .cuisine-emoji {
+    border: 1.5px solid #164E56;
+}
+
+/* 4. Japanese */
+#food-cuisine-grid .cuisine-card:nth-child(4),
+.cuisine-card.cuisine-japanese {
+    background: #FFFFFF;
+    border-top: 4px solid #79B5A7;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(4) .cuisine-emoji,
+.cuisine-card.cuisine-japanese .cuisine-emoji {
+    border: 1.5px solid #79B5A7;
+}
+
+/* 5. Thai */
+#food-cuisine-grid .cuisine-card:nth-child(5),
+.cuisine-card.cuisine-thai {
+    background: #FFFFFF;
+    border-top: 4px solid #287D78;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(5) .cuisine-emoji,
+.cuisine-card.cuisine-thai .cuisine-emoji {
+    border: 1.5px solid #287D78;
+}
+
+/* 6. Mexican & Tex-Mex */
+#food-cuisine-grid .cuisine-card:nth-child(6),
+.cuisine-card.cuisine-mexican-tex-mex {
+    background: #FFFFFF;
+    border-top: 4px solid #E4C58A;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(6) .cuisine-emoji,
+.cuisine-card.cuisine-mexican-tex-mex .cuisine-emoji {
+    border: 1.5px solid #E4C58A;
+}
+
+/* 7. Middle Eastern & Turkish */
+#food-cuisine-grid .cuisine-card:nth-child(7),
+.cuisine-card.cuisine-middle-eastern-turkish {
+    background: #FFFFFF;
+    border-top: 4px solid #164E56;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(7) .cuisine-emoji,
+.cuisine-card.cuisine-middle-eastern-turkish .cuisine-emoji {
+    border: 1.5px solid #164E56;
+}
+
+/* 8. American & Fast Food */
+#food-cuisine-grid .cuisine-card:nth-child(8),
+.cuisine-card.cuisine-american-fast-food {
+    background: #FFFFFF;
+    border-top: 4px solid #478FA5;
+    border-color: var(--border, #DCE8E4);
+}
+#food-cuisine-grid .cuisine-card:nth-child(8) .cuisine-emoji,
+.cuisine-card.cuisine-american-fast-food .cuisine-emoji {
+    border: 1.5px solid #478FA5;
+}
+
+/* Nutrition display badges */
+.protein-pill {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.type-badge {
+    background-color: var(--subtle-border, #E8EFEB);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.cuisine-pill {
+    background-color: var(--primary, #164E56);
+    color: #FFFFFF !important;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.category-pill {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary, #164E56) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.global-food-pill {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid var(--accent, #79B5A7);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.global-general-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--primary, #164E56);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-general-card:hover {
+    box-shadow: 0 8px 20px rgba(36, 54, 53, 0.08);
+    transform: translateY(-2px);
+    background: var(--secondary-bg, #EAF2EF);
+    border-color: var(--secondary, #287D78);
+}
+
+.global-general-card:active {
+    transform: scale(0.99);
+}
+
+.food-card.global-general-food {
+    border-left: 4px solid var(--primary, #164E56);
+}

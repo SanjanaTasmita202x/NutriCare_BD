@@ -94,6 +94,7 @@ const AVAILABLE_VIEWS = new Set([
   'login-screen',
   'signup-screen',
   'profile-setup',
+  'food-library',
 ]);
 
 export default function HomeView({ activeView, onNavigate }) {
