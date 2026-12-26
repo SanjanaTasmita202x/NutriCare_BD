@@ -95,6 +95,7 @@ const AVAILABLE_VIEWS = new Set([
   'signup-screen',
   'profile-setup',
   'food-library',
+  'bmi-calculator',
 ]);
 
 export default function HomeView({ activeView, onNavigate }) {

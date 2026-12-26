@@ -7,9 +7,10 @@ import LoginView from './features/main-pages/sign-in/LoginView.jsx';
 import SignupView from './features/main-pages/sign-up/SignupView.jsx';
 import ProfileView from './features/main-pages/profile/ProfileView.jsx';
 import FoodLibraryView from './features/food-library/components/FoodLibraryView.jsx';
+import BmiCalculatorView from './features/bmi/components/BmiCalculatorView.jsx';
 
 /**
- * NutriCare BD — Standalone Router (Home, Sign In, Sign Up, Profile, Food Library)
+ * NutriCare BD — Standalone Router (Home, Sign In, Sign Up, Profile, Food Library, BMI)
  */
 function AppContent() {
   const { clearAuthMessages } = useAuth();
@@ -68,6 +69,8 @@ function AppContent() {
         return <ProfileView onNavigate={navigate} />;
       case 'food-library':
         return <FoodLibraryView onNavigate={navigate} />;
+      case 'bmi-calculator':
+        return <BmiCalculatorView onNavigate={navigate} />;
       default:
         return <HomeView activeView="home-screen" onNavigate={navigate} />;
     }

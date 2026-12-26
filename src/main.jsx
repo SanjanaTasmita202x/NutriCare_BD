@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import './core/styles/style.css';
 import './features/main-pages/home/styles/home.css';
 import './features/food-library/styles/food.css';
+import './core/styles/calculator.css';
 import './features/main-pages/styles/auth.css';
 import './features/main-pages/profile/styles/profile.css';
 
