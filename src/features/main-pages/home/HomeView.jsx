@@ -96,6 +96,7 @@ const AVAILABLE_VIEWS = new Set([
   'profile-setup',
   'food-library',
   'bmi-calculator',
+  'health-guide',
 ]);
 
 export default function HomeView({ activeView, onNavigate }) {

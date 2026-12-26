@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../../core/context/AuthContext.jsx';
+import WellnessTipBell from '../../wellness/components/WellnessTipBell.jsx';
 
 export default function DashboardNav({ activeView, onNavigate }) {
   const { authSession, isAuthenticated, signOut } = useAuth();
@@ -95,8 +96,10 @@ export default function DashboardNav({ activeView, onNavigate }) {
         </button>
       </nav>
 
-      {/* Right Actions Area: Account Menu */}
+      {/* Right Actions Area: Notification + Account Menu */}
       <div className="nav-actions">
+        <WellnessTipBell forceClose={isAccountOpen} onOpen={() => setIsAccountOpen(false)} />
+
         <div className="account-wrapper" style={{ position: 'relative' }} ref={accountWrapperRef}>
           <button
             id="account-icon-btn"
