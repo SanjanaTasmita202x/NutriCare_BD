@@ -1,0 +1,107 @@
+/* Diet-Friendly Food Habits Specific Styles */
+
+/* Diet Habits Main View Cards: Calorie-Controlled vs Higher-Calorie */
+#dh-main-view .hg-category-card:first-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--success, #39856D);
+    border-color: var(--border, #DCE8E4);
+}
+
+#dh-main-view .hg-category-card:last-child {
+    background-color: var(--card-surface, #FFFFFF);
+    border-top: 4px solid var(--highlight, #E4C58A);
+    border-color: var(--border, #DCE8E4);
+}
+
+#dh-main-view .hg-category-card:last-child .hg-explore-btn {
+    background: var(--secondary, #287D78);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(40, 125, 120, 0.3);
+}
+
+#dh-main-view .hg-category-card:last-child .hg-explore-btn:hover {
+    background: var(--primary, #164E56);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Diet-Friendly Food Habits - Detail Food Cards in #dh-food-list */
+#dh-food-list .food-card {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-md);
+    box-shadow: 0 4px 14px rgba(22, 78, 86, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dh-food-list .food-card:hover {
+    box-shadow: 0 10px 24px rgba(22, 78, 86, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Calorie-Controlled */
+#dh-food-list[data-diet="lose-weight"] .food-card,
+#dh-food-list .food-card.card-diet-lose {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--success, #39856D);
+}
+#dh-food-list[data-diet="lose-weight"] .food-image-area,
+#dh-food-list .food-card.card-diet-lose .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--success, #39856D);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+/* Higher-Calorie */
+#dh-food-list[data-diet="gain-weight"] .food-card,
+#dh-food-list .food-card.card-diet-gain {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--highlight, #E4C58A);
+}
+#dh-food-list[data-diet="gain-weight"] .food-image-area,
+#dh-food-list .food-card.card-diet-gain .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--highlight, #E4C58A);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+/* Default fallback for Diet Habits food cards */
+#dh-food-list .food-card {
+    background-color: var(--card-surface, #FFFFFF);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--secondary, #287D78);
+}
+#dh-food-list .food-image-area {
+    background-color: var(--secondary-bg, #EAF2EF);
+    border: 1.5px solid var(--secondary, #287D78);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(22, 78, 86, 0.08);
+}
+
+#dh-food-list .food-name {
+    color: var(--primary-text, #1F2937) !important;
+    font-weight: 700;
+}
+
+#dh-food-list .food-method {
+    color: var(--secondary-text, #738581) !important;
+}
+
+#dh-food-list .nutrition-badge {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary, #164E56) !important;
+    border: 1px solid var(--border, #DCE8E4);
+    font-weight: 700;
+}
+
+#dh-food-list .calorie-text {
+    background-color: var(--highlight, #E4C58A);
+    color: var(--primary-text, #1F2937) !important;
+    border: 1px solid rgba(36, 54, 53, 0.1);
+    font-weight: 700;
+}
