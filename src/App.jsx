@@ -10,6 +10,7 @@ import FoodLibraryView from './features/food-library/components/FoodLibraryView.
 import BmiCalculatorView from './features/bmi/components/BmiCalculatorView.jsx';
 import HealthGuideView from './features/health-guide/components/HealthGuideView.jsx';
 import DietHabitsView from './features/diet-habits/components/DietHabitsView.jsx';
+import DailyFoodLogView from './features/daily-food-log/components/DailyFoodLogView.jsx';
 import WeightHistoryView from './features/weight-history/components/WeightHistoryView.jsx';
 
 /**
@@ -78,6 +79,8 @@ function AppContent() {
         return <HealthGuideView onNavigate={navigate} />;
       case 'diet-habits-view':
         return <DietHabitsView onNavigate={navigate} />;
+      case 'daily-calorie-log':
+        return <DailyFoodLogView onNavigate={navigate} />;
       case 'history-progress':
         return <WeightHistoryView onNavigate={navigate} />;
       default:

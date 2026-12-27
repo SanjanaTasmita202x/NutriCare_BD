@@ -98,6 +98,7 @@ const AVAILABLE_VIEWS = new Set([
   'bmi-calculator',
   'health-guide',
   'diet-habits-view',
+  'daily-calorie-log',
   'history-progress',
 ]);
 

@@ -1,0 +1,264 @@
+/* Daily Log Specific */
+.summary-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F3F7F5 100%);
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-top: 4px solid var(--primary, #164E56);
+    border-radius: var(--radius-lg);
+    padding: 15px 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--secondary-text, #738581);
+    margin-bottom: 4px;
+}
+
+.summary-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+}
+
+.summary-item.highlight {
+    background-color: var(--secondary-bg, #EAF2EF);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent, #79B5A7);
+    box-shadow: 0 2px 8px rgba(40, 125, 120, 0.15);
+}
+
+.summary-item.highlight .summary-value {
+    color: var(--primary, #164E56);
+    font-weight: 800;
+    font-size: 1.35rem;
+}
+
+.summary-operator {
+    font-size: 1.2rem;
+    color: var(--secondary-text, #738581);
+    font-weight: 700;
+}
+
+.meal-calories {
+    color: var(--primary-text, #1F2937);
+    font-size: 0.9rem;
+    font-weight: 700;
+    background-color: var(--secondary-bg, #EAF2EF);
+    padding: 3px 10px;
+    border-radius: 50px;
+    border: 1px solid var(--border, #DCE8E4);
+}
+
+/* Modals & Overlays */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 54, 53, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--card-surface, #FFFFFF);
+    width: 90%;
+    max-width: 400px;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: 0 10px 30px rgba(36, 54, 53, 0.2);
+    border: 1.5px solid var(--border, #DCE8E4);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--border, #DCE8E4);
+    padding-bottom: 8px;
+}
+
+.modal-header h3 {
+    color: var(--primary-text, #1F2937);
+    font-weight: 700;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Food Log Items */
+.food-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.food-log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border, #DCE8E4);
+    border-left: 3px solid var(--secondary, #287D78);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+}
+
+.food-log-info {
+    flex: 1;
+}
+
+.food-log-name {
+    font-weight: 600;
+    color: var(--primary-text, #1F2937);
+}
+
+.food-log-details {
+    color: var(--secondary-text, #738581);
+    font-size: 0.8rem;
+}
+
+.food-log-calories {
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+    margin: 0 12px;
+}
+
+.remove-btn {
+    color: var(--error, #C45F59);
+    font-size: 1.2rem;
+    padding: 4px;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(196, 95, 89, 0.12);
+    cursor: pointer;
+}
+
+/* Food Suggestions Typeahead */
+.food-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border, #DCE8E4);
+    border-radius: var(--radius-md, 8px);
+    box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10;
+    display: none;
+    margin-top: 4px;
+}
+
+.food-suggestion-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--primary-text, #1F2937);
+    border-bottom: 1px solid var(--subtle-border, #E8EFEB);
+}
+
+.food-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.food-suggestion-item:hover {
+    background-color: var(--secondary-bg, #EAF2EF);
+    color: var(--primary, #164E56);
+}
+
+.food-suggestion-empty {
+    padding: 12px;
+    color: var(--muted-text, #91A09A);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Food History (located directly below Snacks) */
+.food-history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-day-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border, #DCE8E4);
+    border-left: 5px solid var(--primary, #164E56);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.history-day-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.history-date {
+    font-weight: 700;
+    color: var(--primary, #164E56);
+    margin-bottom: var(--spacing-sm);
+    background-color: var(--secondary-bg, #EAF2EF);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border, #DCE8E4);
+}
+
+.history-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.history-meal {
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--secondary-text, #738581);
+}
+
+.history-meal span {
+    color: var(--primary-text, #1F2937);
+}
+
+.history-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-text, #1F2937);
+    border-top: 1px dashed var(--border, #DCE8E4);
+    padding-top: var(--spacing-sm);
+    margin-top: 4px;
+}
