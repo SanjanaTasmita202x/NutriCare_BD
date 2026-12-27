@@ -8,6 +8,7 @@ import SignupView from './features/main-pages/sign-up/SignupView.jsx';
 import ProfileView from './features/main-pages/profile/ProfileView.jsx';
 import FoodLibraryView from './features/food-library/components/FoodLibraryView.jsx';
 import BmiCalculatorView from './features/bmi/components/BmiCalculatorView.jsx';
+import BmrCalculatorView from './features/bmr/components/BmrCalculatorView.jsx';
 import HealthGuideView from './features/health-guide/components/HealthGuideView.jsx';
 import DietHabitsView from './features/diet-habits/components/DietHabitsView.jsx';
 import DailyFoodLogView from './features/daily-food-log/components/DailyFoodLogView.jsx';
@@ -75,6 +76,8 @@ function AppContent() {
         return <FoodLibraryView onNavigate={navigate} />;
       case 'bmi-calculator':
         return <BmiCalculatorView onNavigate={navigate} />;
+      case 'bmr-calculator':
+        return <BmrCalculatorView onNavigate={navigate} />;
       case 'health-guide':
         return <HealthGuideView onNavigate={navigate} />;
       case 'diet-habits-view':

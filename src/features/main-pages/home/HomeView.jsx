@@ -96,6 +96,7 @@ const AVAILABLE_VIEWS = new Set([
   'profile-setup',
   'food-library',
   'bmi-calculator',
+  'bmr-calculator',
   'health-guide',
   'diet-habits-view',
   'daily-calorie-log',
