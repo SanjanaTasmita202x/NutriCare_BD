@@ -648,3 +648,16 @@ button {
     border-color: rgba(212, 154, 69, 0.42);
     color: var(--primary-text, #1F2937);
 }
+
+/* Shared Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    color: var(--muted-text, #91A09A);
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.9;
+}

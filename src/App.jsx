@@ -9,6 +9,8 @@ import ProfileView from './features/main-pages/profile/ProfileView.jsx';
 import FoodLibraryView from './features/food-library/components/FoodLibraryView.jsx';
 import BmiCalculatorView from './features/bmi/components/BmiCalculatorView.jsx';
 import HealthGuideView from './features/health-guide/components/HealthGuideView.jsx';
+import DietHabitsView from './features/diet-habits/components/DietHabitsView.jsx';
+import WeightHistoryView from './features/weight-history/components/WeightHistoryView.jsx';
 
 /**
  * NutriCare BD — Standalone Router (Home, Sign In, Sign Up, Profile, Food Library, BMI, Health Guide)
@@ -74,6 +76,10 @@ function AppContent() {
         return <BmiCalculatorView onNavigate={navigate} />;
       case 'health-guide':
         return <HealthGuideView onNavigate={navigate} />;
+      case 'diet-habits-view':
+        return <DietHabitsView onNavigate={navigate} />;
+      case 'history-progress':
+        return <WeightHistoryView onNavigate={navigate} />;
       default:
         return <HomeView activeView="home-screen" onNavigate={navigate} />;
     }
