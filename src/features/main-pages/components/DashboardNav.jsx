@@ -39,9 +39,29 @@ export default function DashboardNav({ activeView, onNavigate }) {
     }
   }
 
+  function handleBrandKeyDown(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onNavigate('home-screen');
+    }
+  }
+
+  function handleDropdownItemKeyDown(event, action) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleAccountAction(action);
+    }
+  }
+
   return (
     <header className="app-header dashboard-nav">
-      <div className="nav-brand" onClick={() => onNavigate('home-screen')}>
+      <div
+        className="nav-brand"
+        role="button"
+        tabIndex={0}
+        onClick={() => onNavigate('home-screen')}
+        onKeyDown={handleBrandKeyDown}
+      >
         <div className="brand-logo-icon">
           <svg
             width="24"
@@ -86,6 +106,20 @@ export default function DashboardNav({ activeView, onNavigate }) {
           onClick={() => onNavigate('food-library')}
         >
           {activeView === 'food-library' && <span className="nav-link-dot" />} Food Library
+        </button>
+        <button
+          type="button"
+          className={`nav-link${activeView === 'diet-planner' ? ' active' : ''}`}
+          onClick={() => onNavigate('diet-planner')}
+        >
+          {activeView === 'diet-planner' && <span className="nav-link-dot" />} Diet Planner
+        </button>
+        <button
+          type="button"
+          className={`nav-link${activeView === 'daily-calorie-log' ? ' active' : ''}`}
+          onClick={() => onNavigate('daily-calorie-log')}
+        >
+          {activeView === 'daily-calorie-log' && <span className="nav-link-dot" />} Food Log
         </button>
         <button
           type="button"
@@ -170,32 +204,44 @@ export default function DashboardNav({ activeView, onNavigate }) {
             <div
               id="account-action-profile"
               className="dropdown-item"
+              role="button"
+              tabIndex={0}
               style={{ display: 'flex' }}
               onClick={() => handleAccountAction('profile-setup')}
+              onKeyDown={(e) => handleDropdownItemKeyDown(e, 'profile-setup')}
             >
               <span className="dropdown-icon">👤</span> My Profile
             </div>
             <div
               id="account-action-signin"
               className="dropdown-item"
+              role="button"
+              tabIndex={0}
               style={{ display: isAuthenticated ? 'none' : 'flex' }}
               onClick={() => handleAccountAction('login-screen')}
+              onKeyDown={(e) => handleDropdownItemKeyDown(e, 'login-screen')}
             >
               <span className="dropdown-icon">🔑</span> Sign In
             </div>
             <div
               id="account-action-signup"
               className="dropdown-item"
+              role="button"
+              tabIndex={0}
               style={{ display: isAuthenticated ? 'none' : 'flex' }}
               onClick={() => handleAccountAction('signup-screen')}
+              onKeyDown={(e) => handleDropdownItemKeyDown(e, 'signup-screen')}
             >
               <span className="dropdown-icon">📝</span> Sign Up
             </div>
             <div
               id="account-action-logout"
               className="dropdown-item logout"
+              role="button"
+              tabIndex={0}
               style={{ display: isAuthenticated ? 'flex' : 'none' }}
               onClick={() => handleAccountAction('logout')}
+              onKeyDown={(e) => handleDropdownItemKeyDown(e, 'logout')}
             >
               <span className="dropdown-icon">🚪</span> Log Out
             </div>

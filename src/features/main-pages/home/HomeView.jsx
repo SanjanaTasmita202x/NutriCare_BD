@@ -101,6 +101,7 @@ const AVAILABLE_VIEWS = new Set([
   'diet-habits-view',
   'daily-calorie-log',
   'history-progress',
+  'diet-planner',
 ]);
 
 export default function HomeView({ activeView, onNavigate }) {
